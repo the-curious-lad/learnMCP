@@ -3,8 +3,6 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import {
   listInputFiles,
-  readAssignmentFile,
-  prepareOutputFile,
   listOutputPdfs,
   getOutputPdf,
 } from "./storage.service.js";
@@ -40,40 +38,6 @@ registerStorageTool(
     description: "Lists all assignment files available inside storage/input/.",
   },
   async () => listInputFiles()
-);
-
-registerStorageTool(
-  "read_assignment_file",
-  {
-    title: "Read Assignment File",
-    description: "Reads a question paper file (.txt or .md) from storage/input/.",
-    inputSchema: {
-      fileName: z
-        .string()
-        .describe("File name inside storage/input/, for example iot.txt"),
-    },
-  },
-  async ({ fileName }) => readAssignmentFile(fileName)
-);
-
-registerStorageTool(
-  "prepare_output_file",
-  {
-    title: "Prepare Output File",
-    description:
-      "Ensures the user's output folder exists and reserves a unique PDF path inside storage/output/.",
-    inputSchema: {
-      assignmentName: z
-        .string()
-        .describe("Base name or title for the generated assignment PDF"),
-      userId: z
-        .string()
-        .optional()
-        .describe("Optional user or session folder name (defaults to 'default')"),
-    },
-  },
-  async ({ assignmentName, userId }) =>
-    prepareOutputFile({ assignmentName, userId })
 );
 
 registerStorageTool(
